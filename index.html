@@ -605,8 +605,9 @@ function renderStats(){
     .join("")||"データがありません";
 
   document.getElementById("maidChart").innerHTML=Object.entries(maids)
-    .sort((a,b)=>b[1].count-a[1].count||a[0].localeCompare(b[0]))
-    .map(([k,v],i)=>`<div class="item"><div class="row"><b>${i+1}位　${esc(k)}</b><b>${v.count+(v.collectionCount||0)}枚</b></div><small>通常チェキ：${v.count}枚・${yen(v.money)}<br>コレクションチェキ：${v.collectionCount||0}枚・${yen(v.collectionMoney||0)}</small></div>`)
+    .filter(([k,v])=>(v.count||0)>0)
+    .sort((a,b)=>(b[1].count||0)-(a[1].count||0)||a[0].localeCompare(b[0]))
+    .map(([k,v],i)=>`<div class="item"><div class="row"><b>${i+1}位　${esc(k)}</b><b>${v.count}枚</b></div><small>通常チェキ：${v.count}枚・${yen(v.money||0)}</small></div>`)
     .join("")||"データがありません";
 
   document.getElementById("maidCollectionChart").innerHTML=Object.entries(maids)
