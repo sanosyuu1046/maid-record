@@ -316,8 +316,10 @@ footer {
   <h3>自由入力メニュー</h3>
   <div class="row">
     <input id="freeName" placeholder="商品名">
-    <input id="freePrice" type="number" placeholder="料金">
+    <input id="freePrice" type="number" min="0" placeholder="料金">
   </div>
+  <label>個数（初期値：1個）</label>
+  <input id="freeQty" type="number" min="1" step="1" value="1" placeholder="個数">
   <button class="secondary" onclick="addFreeOrder()">＋ 自由入力を追加</button>
   <h3>コレクションチェキ記録</h3>
   <div id="collectionChekiList"></div>
@@ -482,11 +484,15 @@ function addOrder(){
  renderEditor();
 }
 function addFreeOrder(){
- let name=document.getElementById("freeName").value.trim(),price=Number(document.getElementById("freePrice").value);
- if(!name||price<0||!Number.isFinite(price))return alert("商品名と料金を入力してね");
- orders.push({name,price,qty:1});
+ let name=document.getElementById("freeName").value.trim();
+ let price=Number(document.getElementById("freePrice").value);
+ let qty=Number(document.getElementById("freeQty").value);
+ if(!name||!Number.isFinite(price)||price<0)return alert("商品名と料金を入力してね");
+ if(!Number.isInteger(qty)||qty<1)return alert("個数は1以上の整数で入力してね");
+ orders.push({name,price,qty});
  document.getElementById("freeName").value="";
  document.getElementById("freePrice").value="";
+ document.getElementById("freeQty").value="1";
  renderEditor();
 }
 function addCollectionCheki(){
